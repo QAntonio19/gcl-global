@@ -1,10 +1,12 @@
 {
   "name": "gcl-global",
-  "version": "1.0.0",
-  "description": "GCL Global website - Static site",
+  "version": "2.0.0",
+  "description": "GCL Global website - React (Vite) - puerto fiel del sitio original",
   "scripts": {
-    "build": "echo 'No build step required for static site'",
-    "start": "echo 'Static site - deploy to Vercel'"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "generate:styles": "node tools/extract-styles.cjs"
   },
   "keywords": [
     "static",
@@ -12,6 +14,19 @@
     "gcl-global"
   ],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.25",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "node-html-parser": "^6.1.13",
+    "vite": "^5.4.8"
+  }
 }
-

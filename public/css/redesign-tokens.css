@@ -1,0 +1,122 @@
+/* ==========================================================================
+   GCL Global — Design tokens
+   Direccion: light-luxury sobre la paleta exacta del logo.
+   Se carga DESPUES del CSS legacy; no lo sustituye, lo recalibra.
+   ========================================================================== */
+
+:root {
+  /* ---- Color -------------------------------------------------------------
+     Extraidos por pixel del logo (public/images/logo-min.png):
+       #ffffff  1578 px   #f7931e  223 px   #808080  63 px
+     Solo 3 tonos de marca. La escala neutra deriva del gris del logo.
+
+     Contrastes medidos (WCAG AA = 4.5:1 texto, 3:1 texto grande):
+       casi-negro / blanco ........ 16.72:1  OK
+       gris cuerpo / blanco ........ 6.63:1  OK
+       casi-negro / naranja ........ 7.28:1  OK  <- etiqueta de los CTA
+       naranja / casi-negro ........ 7.28:1  OK
+       naranja profundo / blanco ... 4.72:1  OK  <- unico naranja valido en texto pequeno
+       gris logo / blanco .......... 3.95:1  solo texto grande
+       blanco / naranja ............ 2.30:1  FALLA  <- lo que hacia el sitio antiguo
+  --------------------------------------------------------------------------- */
+  --rd-white: #ffffff;
+  --rd-accent: #f7931e;         /* naranja del logo: superficie y grafismo */
+  --rd-accent-ink: #b35c00;     /* unico naranja permitido en texto pequeno sobre blanco */
+  --rd-accent-soft: #fff4e6;    /* lavado del acento para fondos tenues */
+
+  --rd-n-0: #ffffff;
+  --rd-n-50: #faf9f7;
+  --rd-n-100: #f0efec;           /* superficies claras dentro de secciones */
+  --rd-n-200: #e4e3df;
+  --rd-n-300: #cfceca;
+  --rd-n-500: #808080;          /* gris del logo: grafismo y texto grande */
+  --rd-n-600: #5a5d60;          /* texto de cuerpo */
+  --rd-n-900: #1c1e20;          /* titulares y secciones oscuras. No #000 puro */
+  --rd-n-950: #141618;          /* fondo oscuro mas profundo (bento oscuro) */
+
+  /* Lienzo base: gris calido muy claro (aire tipo urbi), no blanco puro. */
+  --rd-canvas: #f4f3f0;
+
+  --rd-ink: var(--rd-n-900);
+  --rd-body: var(--rd-n-600);
+  --rd-line: #e6e4df;
+
+  /* ---- Tipografia --------------------------------------------------------
+     Sora (display, geometrica y ancha) contra Geist (texto, grotesca neutra).
+     Contraste real de familia; ninguna es la Roboto que traia el sitio.
+  --------------------------------------------------------------------------- */
+  --rd-font-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --rd-font-body: 'Geist', 'Segoe UI', system-ui, sans-serif;
+
+  /* Escala fluida, razon ~1.25. clamp() evita saltos entre breakpoints. */
+  --rd-t--1: clamp(0.78rem, 0.76rem + 0.10vw, 0.84rem);
+  --rd-t-0: clamp(1rem, 0.97rem + 0.16vw, 1.0625rem);
+  --rd-t-1: clamp(1.15rem, 1.09rem + 0.30vw, 1.33rem);
+  --rd-t-2: clamp(1.45rem, 1.33rem + 0.60vw, 1.85rem);
+  --rd-t-3: clamp(1.85rem, 1.60rem + 1.20vw, 2.75rem);
+  --rd-t-4: clamp(2.30rem, 1.80rem + 2.40vw, 4.00rem);
+  --rd-t-5: clamp(2.90rem, 2.00rem + 4.20vw, 5.50rem);
+
+  --rd-lh-tight: 1.06;
+  --rd-lh-snug: 1.22;
+  --rd-lh-body: 1.72;
+
+  /* Tracking: negativo en display grande, abierto en microtexto */
+  --rd-track-display: -0.028em;
+  --rd-track-label: 0.16em;
+
+  --rd-measure: 68ch;
+
+  /* ---- Ritmo vertical ----------------------------------------------------
+     VISUAL_DENSITY 3: mucho aire entre bloques primarios.
+  --------------------------------------------------------------------------- */
+  /* Calibrado contra la altura real de pagina: por encima de ~5.5rem el
+     resultado deja de leerse como aire y empieza a leerse como hueco. */
+  --rd-space-section: clamp(3rem, 5.5vw, 5.5rem);
+  --rd-space-block: clamp(2rem, 4vw, 3.5rem);
+  --rd-space-item: clamp(1rem, 2vw, 1.5rem);
+  --rd-container: 1200px;
+  --rd-gutter: clamp(1.25rem, 5vw, 3rem);
+
+  /* ---- Forma -------------------------------------------------------------
+     Estilo urbi: esquinas MUY redondeadas. Escala coherente:
+       sm  -> inputs, badges pequenos
+       md  -> cards, celdas de bento
+       lg  -> secciones/bloques grandes, media
+       pill-> botones y chips
+  --------------------------------------------------------------------------- */
+  --rd-radius-sm: 12px;
+  --rd-radius: 20px;
+  --rd-radius-lg: 30px;
+  --rd-radius-pill: 999px;
+
+  /* ---- Movimiento --------------------------------------------------------
+     Curvas propias. Nada de ease/linear por defecto.
+  --------------------------------------------------------------------------- */
+  --rd-ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* salida expo: reveals */
+  --rd-ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1); /* hover, foco */
+  --rd-ease-press: cubic-bezier(0.34, 1.4, 0.64, 1); /* rebote corto: :active */
+
+  --rd-dur-fast: 180ms;
+  --rd-dur-base: 320ms;
+  --rd-dur-slow: 780ms;
+
+  --rd-reveal-shift: 18px;
+
+  /* ---- Elevacion ---------------------------------------------------------
+     Sombras tintadas con el neutro, nunca negro puro sobre claro.
+  --------------------------------------------------------------------------- */
+  --rd-shadow-sm: 0 1px 2px rgba(28, 30, 32, 0.05), 0 8px 24px -12px rgba(28, 30, 32, 0.12);
+  --rd-shadow-md: 0 2px 4px rgba(28, 30, 32, 0.05), 0 24px 60px -24px rgba(28, 30, 32, 0.18);
+
+  --rd-tap: 44px; /* objetivo tactil minimo */
+}
+
+/* En movil el desplazamiento del reveal se acorta: recorridos largos en
+   pantallas pequenas se perciben como lag, no como elegancia. */
+@media (max-width: 767px) {
+  :root {
+    --rd-reveal-shift: 10px;
+    --rd-dur-slow: 560ms;
+  }
+}
